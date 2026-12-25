@@ -1,0 +1,33 @@
+{
+  "marca": "Tesla",
+  "modelo": "Model 3",
+  "version": "Long Range AWD",
+  "precio": 31900,
+  "anio": 2021,
+  "km": 54000,
+  "potencia": 351,
+  "cambio": "Automático",
+  "combustible": "Eléctrico",
+  "carroceria": "Berlina",
+  "color": "Blanco Perla",
+  "puertas": 4,
+  "plazas": 5,
+  "etiqueta_dgt": "CERO",
+  "estado": "Disponible",
+  "aviso": "",
+  "destacado": false,
+  "publicado": true,
+  "fecha": "2026-12-11",
+  "fotos": [
+    "/imagenes/demo/tesla-m3.jpg"
+  ],
+  "equipamiento": [
+    "Autopilot",
+    "Techo de cristal",
+    "Bomba de calor",
+    "Asientos calefactables",
+    "580 km WLTP"
+  ],
+  "descripcion": "",
+  "prueba": true
+}

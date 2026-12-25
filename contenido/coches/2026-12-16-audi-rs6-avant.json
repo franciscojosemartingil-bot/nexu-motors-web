@@ -1,0 +1,33 @@
+{
+  "marca": "Audi",
+  "modelo": "RS 6 Avant",
+  "version": "4.0 TFSI quattro Tiptronic",
+  "precio": 109900,
+  "anio": 2021,
+  "km": 47000,
+  "potencia": 600,
+  "cambio": "Automático",
+  "combustible": "Gasolina",
+  "carroceria": "Familiar",
+  "color": "Negro Mythos",
+  "puertas": 5,
+  "plazas": 5,
+  "etiqueta_dgt": "ECO",
+  "estado": "Disponible",
+  "aviso": "",
+  "destacado": false,
+  "publicado": true,
+  "fecha": "2026-12-16",
+  "fotos": [
+    "/imagenes/demo/audi-rs6.jpg"
+  ],
+  "equipamiento": [
+    "Paquete Dynamic Plus",
+    "Frenos cerámicos",
+    "Bang & Olufsen 3D",
+    "Faros HD Matrix LED",
+    "Suspensión deportiva RS"
+  ],
+  "descripcion": "",
+  "prueba": true
+}

@@ -1,0 +1,33 @@
+{
+  "marca": "BMW",
+  "modelo": "M4 Competition",
+  "version": "3.0 Steptronic",
+  "precio": 89900,
+  "anio": 2022,
+  "km": 18500,
+  "potencia": 510,
+  "cambio": "Automático",
+  "combustible": "Gasolina",
+  "carroceria": "Deportivo",
+  "color": "Gris Brooklyn",
+  "puertas": 2,
+  "plazas": 4,
+  "etiqueta_dgt": "C",
+  "estado": "Disponible",
+  "aviso": "Recién llegado",
+  "destacado": false,
+  "publicado": true,
+  "fecha": "2026-12-19",
+  "fotos": [
+    "/imagenes/demo/bmw-m4.jpg"
+  ],
+  "equipamiento": [
+    "Asientos M Carbon",
+    "Frenos M Compound",
+    "Head-up display",
+    "Harman Kardon",
+    "Faros Laserlight"
+  ],
+  "descripcion": "",
+  "prueba": true
+}

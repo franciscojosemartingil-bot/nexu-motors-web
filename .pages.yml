@@ -1,0 +1,91 @@
+# Panel de NEXU MOTORS (Pages CMS: https://app.pagescms.org)
+media:
+  - name: fotos
+    label: Fotos
+    input: imagenes
+    output: /imagenes
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 15MB
+    rename: random
+
+content:
+  - name: coches
+    label: Coches en venta
+    type: collection
+    path: contenido/coches
+    format: json
+    filename: '{year}-{month}-{day}-{marca}-{modelo}.json'
+    view:
+      primary: modelo
+      fields: [marca, modelo, precio, estado, publicado]
+      sort: [fecha, precio, marca]
+      search: [marca, modelo, version]
+      default:
+        sort: fecha
+        order: desc
+    fields:
+      - { name: marca, label: Marca, type: string, required: true }
+      - { name: modelo, label: Modelo, type: string, required: true }
+      - { name: version, label: Versión, type: string, description: 'Ej. 2.0 TDI 150 CV DSG Sport' }
+      - { name: precio, label: Precio (€), type: number, required: true }
+      - name: estado
+        label: Estado
+        type: select
+        default: Disponible
+        options: { values: [Disponible, Reservado, Vendido] }
+        description: 'Los coches "Vendido" desaparecen de la web.'
+      - { name: publicado, label: Publicado en la web, type: boolean, default: true, description: 'Desmárcalo para ocultar el anuncio sin borrarlo.' }
+      - name: fotos
+        label: Fotos
+        type: image
+        description: 'La primera foto es la portada del anuncio. Puedes subir fotos del móvil tal cual: la web las optimiza sola.'
+        options: { multiple: { max: 30 }, unique: true, path: imagenes/subidas }
+      - { name: anio, label: Año, type: number }
+      - { name: km, label: Kilómetros, type: number }
+      - { name: potencia, label: Potencia (CV), type: number }
+      - name: cambio
+        label: Cambio
+        type: select
+        default: Manual
+        options: { values: [Manual, Automático] }
+      - name: combustible
+        label: Combustible
+        type: select
+        default: Gasolina
+        options: { values: [Gasolina, Diésel, Híbrido, Híbrido enchufable, Eléctrico, GLP] }
+      - name: carroceria
+        label: Carrocería
+        type: select
+        options: { values: [SUV, Berlina, Familiar, Compacto, Deportivo, Monovolumen, Furgoneta, Cabrio, Pick-up] }
+      - name: etiqueta_dgt
+        label: Etiqueta DGT
+        type: select
+        options: { values: ['CERO', 'ECO', 'C', 'B', 'Sin etiqueta'] }
+      - { name: color, label: Color, type: string }
+      - { name: puertas, label: Puertas, type: number }
+      - { name: plazas, label: Plazas, type: number }
+      - { name: equipamiento, label: Equipamiento destacado, type: string, list: true, description: 'Una línea por cada extra (ej. Techo panorámico).' }
+      - { name: descripcion, label: Descripción, type: text }
+      - { name: aviso, label: Etiqueta en la foto, type: string, description: 'Opcional. Ej. Recién llegado, Rebajado, Garantía 24 meses.' }
+      - { name: destacado, label: Coche de la semana, type: boolean, default: false, description: 'Sale en grande en la portada. Marca solo uno.' }
+      - { name: fecha, label: Fecha de entrada, type: date, description: 'Para ordenar por recién llegados.' }
+      - { name: prueba, label: Anuncio de prueba, type: boolean, default: false, description: 'Los anuncios de ejemplo están marcados. Bórralos cuando subas los tuyos.' }
+
+  - name: ajustes
+    label: Datos de contacto y portada
+    type: file
+    path: contenido/ajustes.json
+    format: json
+    fields:
+      - { name: telefono, label: Teléfono (como se muestra), type: string }
+      - { name: whatsapp, label: WhatsApp (solo números con prefijo, ej. 34600123456), type: string }
+      - { name: email, label: Email, type: string }
+      - { name: direccion, label: Dirección, type: text }
+      - { name: horario, label: Horario, type: text }
+      - { name: instagram, label: Enlace de Instagram, type: string }
+      - { name: titular, label: Titular de la portada, type: string }
+      - { name: subtitulo, label: Texto de la portada, type: text }
+      - { name: foto_portada, label: Foto de la portada (opcional), type: image, options: { path: imagenes/subidas } }
+      - { name: garantia_meses, label: Meses de garantía, type: number }
+      - { name: tin, label: TIN de la calculadora (%), type: number }
+      - { name: datos_de_ejemplo, label: Mostrar aviso de datos de ejemplo, type: boolean }

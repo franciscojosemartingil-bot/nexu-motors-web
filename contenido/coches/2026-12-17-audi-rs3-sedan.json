@@ -1,0 +1,34 @@
+{
+  "marca": "Audi",
+  "modelo": "RS 3 Sedán",
+  "version": "2.5 TFSI quattro S tronic",
+  "precio": 44900,
+  "anio": 2019,
+  "km": 56000,
+  "potencia": 400,
+  "cambio": "Automático",
+  "combustible": "Gasolina",
+  "carroceria": "Berlina",
+  "color": "Gris Florett",
+  "puertas": 4,
+  "plazas": 5,
+  "etiqueta_dgt": "C",
+  "estado": "Disponible",
+  "aviso": "",
+  "destacado": false,
+  "publicado": true,
+  "fecha": "2026-12-17",
+  "fotos": [
+    "/imagenes/demo/audi-rs3-1.jpg",
+    "/imagenes/demo/audi-rs3-2.jpg"
+  ],
+  "equipamiento": [
+    "Virtual Cockpit",
+    "Escape RS",
+    "Bang & Olufsen",
+    "Faros Matrix LED",
+    "Asientos RS"
+  ],
+  "descripcion": "",
+  "prueba": true
+}

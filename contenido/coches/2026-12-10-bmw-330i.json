@@ -1,0 +1,33 @@
+{
+  "marca": "BMW",
+  "modelo": "Serie 3",
+  "version": "330i M Sport",
+  "precio": 23900,
+  "anio": 2018,
+  "km": 87000,
+  "potencia": 252,
+  "cambio": "Automático",
+  "combustible": "Gasolina",
+  "carroceria": "Berlina",
+  "color": "Gris Mineral",
+  "puertas": 4,
+  "plazas": 5,
+  "etiqueta_dgt": "C",
+  "estado": "Disponible",
+  "aviso": "",
+  "destacado": false,
+  "publicado": true,
+  "fecha": "2026-12-10",
+  "fotos": [
+    "/imagenes/demo/bmw-serie3.jpg"
+  ],
+  "equipamiento": [
+    "Paquete M",
+    "Navegador Professional",
+    "Faros LED",
+    "Asientos deportivos",
+    "Cámara trasera"
+  ],
+  "descripcion": "",
+  "prueba": true
+}

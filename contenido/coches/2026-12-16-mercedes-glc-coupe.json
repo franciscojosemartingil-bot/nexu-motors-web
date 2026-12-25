@@ -1,0 +1,33 @@
+{
+  "marca": "Mercedes-Benz",
+  "modelo": "GLC Coupé",
+  "version": "220d 4MATIC AMG Line",
+  "precio": 41900,
+  "anio": 2020,
+  "km": 68000,
+  "potencia": 194,
+  "cambio": "Automático",
+  "combustible": "Diésel",
+  "carroceria": "SUV",
+  "color": "Blanco Polar",
+  "puertas": 5,
+  "plazas": 5,
+  "etiqueta_dgt": "C",
+  "estado": "Disponible",
+  "aviso": "",
+  "destacado": false,
+  "publicado": true,
+  "fecha": "2026-12-16",
+  "fotos": [
+    "/imagenes/demo/glc-coupe.jpg"
+  ],
+  "equipamiento": [
+    "MBUX",
+    "Techo solar",
+    "Portón eléctrico",
+    "Cámara 360°",
+    "Asientos calefactables"
+  ],
+  "descripcion": "",
+  "prueba": true
+}
