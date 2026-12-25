@@ -14,7 +14,7 @@ content:
     type: collection
     path: contenido/coches
     format: json
-    filename: '{year}-{month}-{day}-{marca}-{modelo}.json'
+    filename: '{year}-{month}-{day}-{marca}-{modelo}-{hour}{minute}{second}.json'
     view:
       primary: modelo
       fields: [marca, modelo, precio, estado, publicado]
