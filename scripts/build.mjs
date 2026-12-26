@@ -66,5 +66,21 @@ for (const k of ['hero', 'busca', 'interior']) {
 }
 if (ajustes.foto_portada) { const r = await foto(ajustes.foto_portada); if (r) ajustes.foto_hero = r; }
 await fs.writeFile(path.join(OUT, 'datos', 'ajustes.json'), JSON.stringify(ajustes));
+
+// Página legal: rellena los datos del titular con los ajustes del panel (los vacíos no se muestran)
+{
+  const esc = v => String(v ?? '').trim().replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const titular = [
+    ['Nombre comercial', 'NEXU MOTORS'], ['Titular', ajustes.titular_legal], ['NIF', ajustes.nif],
+    [ajustes.domicilio_legal ? 'Domicilio' : 'Ubicación', ajustes.domicilio_legal || ajustes.direccion], ['Registro Mercantil', ajustes.registro_mercantil],
+    ['Correo', ajustes.email], ['Teléfono', ajustes.telefono]
+  ].filter(([, v]) => String(v ?? '').trim()).map(([k, v]) => `<li>${k}: ${esc(v)}</li>`).join('\n');
+  const datos = {
+    TITULAR: titular, EMAIL: esc(ajustes.email), TELEFONO: esc(ajustes.telefono), GARANTIA: Math.max(12, +ajustes.garantia_meses || 12),
+    RESPONSABLE: ajustes.titular_legal ? `${esc(ajustes.titular_legal)} (NEXU MOTORS)` : 'NEXU MOTORS'
+  };
+  const html = await fs.readFile(path.join(ROOT, 'legal.html'), 'utf8');
+  await fs.writeFile(path.join(OUT, 'legal.html'), html.replace(/\{\{(\w+)\}\}/g, (_, k) => datos[k]));
+}
 await fs.writeFile(path.join(OUT, '.nojekyll'), '');
 console.log(`Listo: ${coches.length} coches publicados, ${done.size} fotos optimizadas.`);

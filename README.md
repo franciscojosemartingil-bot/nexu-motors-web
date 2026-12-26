@@ -15,6 +15,7 @@ Web expositor de coches con panel para el propietario.
 | `imagenes/subidas/` | Fotos que subes desde el panel |
 | `imagenes/demo/` | Fotos de la portada y las secciones |
 | `index.html` | Diseño de la web |
+| `legal.html` | Garantía, devoluciones, aviso legal, privacidad y cookies (los datos del titular salen de `ajustes.json`) |
 | `marca/` | Logos |
 | `scripts/build.mjs` | Prepara la web: optimiza fotos y genera los datos |
 | `.pages.yml` | Configuración del panel |

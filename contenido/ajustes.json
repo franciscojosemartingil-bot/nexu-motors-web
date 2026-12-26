@@ -8,5 +8,9 @@
   "titular": "El coche que quieres, sin sorpresas",
   "subtitulo": "Seleccionamos, revisamos y entregamos coches de ocasión premium con garantía. En nuestro stock o donde esté, en España o en Europa.",
   "garantia_meses": 12,
-  "datos_de_ejemplo": false
+  "datos_de_ejemplo": false,
+  "titular_legal": "",
+  "nif": "",
+  "domicilio_legal": "",
+  "registro_mercantil": ""
 }
