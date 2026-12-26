@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coches por encargo · NEXU MOTORS</title>
+<meta name="description" content="Cómo funcionan los coches por encargo en NEXU MOTORS: búsqueda, señal, compra y entrega.">
+<link rel="icon" href="marca/icon-light.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@500&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2ed,#121110);--panel:light-dark(#fffdfb,#1d1c1a);--ink:light-dark(#191817,#f1ebe4);--mute:light-dark(#6e6760,#a39b92);--line:light-dark(#e2d9cf,#2e2b28);--cu:#b9845a;--cuink:light-dark(#8c5c35,#d6a77d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Lexend,system-ui,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding-inline:max(5vw,16px)}
+a{color:var(--cuink)}
+:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
+h1,h2,h3{font-family:'Lexend Exa',Lexend,sans-serif;font-weight:500;line-height:1.12;letter-spacing:-.02em;margin:0}
+.top{background:#191817;color:#f1ebe4;padding-block:26px clamp(44px,6vw,80px)}
+.top a.home{display:inline-block;margin-bottom:clamp(36px,5vw,64px)}
+.top img{height:46px;display:block}
+h1{font-size:clamp(30px,4.4vw,54px);max-width:16ch}
+.top p{color:#b5aca2;font-size:17px;max-width:54ch;margin:18px 0 0}
+section{padding-block:clamp(40px,5vw,68px)}
+h2{font-size:clamp(23px,2.6vw,32px);margin-bottom:26px}
+ol{list-style:none;counter-reset:p;margin:0;padding:0;border-top:1px solid var(--line)}
+ol li{counter-increment:p;display:grid;grid-template-columns:56px minmax(0,300px) minmax(0,1fr);gap:6px 20px;padding:24px 0;border-bottom:1px solid var(--line)}
+ol li::before{content:counter(p);font:500 22px 'Lexend Exa',sans-serif;color:var(--cuink)}
+h3{font-size:18px;line-height:1.3}
+ol p{margin:0;color:var(--mute)}
+@media(max-width:720px){ol li{grid-template-columns:36px minmax(0,1fr)}ol p{grid-column:2}}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:22px}
+.pay div{padding:28px}
+.pay div+div{border-left:1px solid var(--line)}
+.pay b{display:block;font:500 clamp(26px,3vw,36px)/1.1 'Lexend Exa',sans-serif;margin-bottom:10px}
+.pay p{margin:0;color:var(--mute)}
+@media(max-width:720px){.pay{grid-template-columns:minmax(0,1fr)}.pay div+div{border-left:0;border-top:1px solid var(--line)}}
+.ex{color:var(--mute);margin:18px 0 0}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,64px)}
+dt{font-weight:500}dd{margin:6px 0 0;color:var(--mute)}
+@media(max-width:720px){dl{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--cu);color:#1a1108;font-weight:400;text-decoration:none}
+.btn:hover{background:#d6a77d}
+.end{border-top:1px solid var(--line)}
+.fine{font-size:13px;color:var(--mute);max-width:80ch;margin:28px 0 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+<a class="home" href="./"><img src="marca/logo-dark.png" alt="NEXU MOTORS, volver al inicio"></a>
+<h1>Tu coche por encargo</h1>
+<p>Si el coche que quieres no está en nuestro stock, lo buscamos en España y Europa, lo compramos y te lo entregamos revisado, con garantía y transferencia incluidas.</p>
+</div></header>
+<main>
+<section><div class="w">
+<h2>Cómo funciona</h2>
+<ol>
+<li><h3>Nos dices qué buscas</h3><p>Rellenas el formulario y te decimos si es viable y en qué precio se mueve. Esta consulta es gratuita.</p></li>
+<li><h3>Firmas el encargo</h3><p>Dejamos por escrito lo imprescindible, como el modelo, el año, los kilómetros y el precio máximo, y empezamos a buscar. No pagas nada todavía.</p></li>
+<li><h3>Te proponemos un coche</h3><p>Con fotos, historial, defectos conocidos, precio final y fecha de entrega. Tú decides si es el tuyo.</p></li>
+<li><h3>Lo reservas y lo compramos</h3><p>Firmas el contrato de ese coche y pagas una señal del 10 % del precio. Entonces lo compramos para ti.</p></li>
+<li><h3>Te lo entregamos</h3><p>Lo revisamos, pagas el resto y te lo llevas en Madrid. En el resto de la península, acordamos la entrega contigo.</p></li>
+</ol>
+</div></section>
+<section style="padding-top:0"><div class="w">
+<h2>Qué pagas y cuándo</h2>
+<div class="pay">
+<div><b>0 €</b><p>Por buscarte el coche. Solo pagas si aceptas uno concreto.</p></div>
+<div><b>10 %</b><p>De señal, al aceptar un coche concreto y antes de que lo compremos. Se descuenta del precio.</p></div>
+<div><b>El resto</b><p>Antes de la entrega, por transferencia.</p></div>
+</div>
+<p class="ex">En un coche de 25.000 €: 2.500 € al aceptarlo y 22.500 € antes de la entrega.</p>
+</div></section>
+<section style="padding-top:0"><div class="w">
+<h2>Si algo cambia</h2>
+<dl>
+<div><dt>No encontramos tu coche</dt><dd>No pagas nada.</dd></div>
+<div><dt>El coche se vende antes o no pasa la revisión</dt><dd>Te devolvemos la señal entera y, si quieres, seguimos buscando.</dd></div>
+<div><dt>El coche no es como lo firmamos</dt><dd>Te devolvemos todo lo que hayas pagado.</dd></div>
+<div><dt>Cambias de opinión</dt><dd>Si eres consumidor, puedes desistir hasta 14 días después de recibir el coche y te devolvemos la señal entera.</dd></div>
+<div><dt>Nos echamos atrás nosotros sin motivo</dt><dd>Te devolvemos el doble de la señal.</dd></div>
+<div><dt>Compras como empresa o profesional</dt><dd>Si te echas atrás después de reservar, pierdes la señal.</dd></div>
+</dl>
+</div></section>
+<section class="end"><div class="w">
+<h2>¿Empezamos a buscar?</h2>
+<a class="btn" href="./#buscamos">Rellenar el formulario</a>
+<p class="fine">Las condiciones completas figuran en el encargo y en el contrato que firmas antes de pagar. Consulta también la <a href="legal.html#garantia">garantía y las devoluciones</a>.</p>
+</div></section>
+</main>
+</body>
+</html>
