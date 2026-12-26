@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXU MOTORS</title>
-<meta name="description" content="Web expositor de NEXU MOTORS, concesionario de coches de ocasión premium. Portada con fotografía a pantalla completa y buscador, stock en tarjetas con fotos, filtros por marca, combustible, cambio, precio y kilómetros, y ficha de cada coche con galería, calculadora de financiación y contacto por WhatsApp. Estética de concesionario de lujo en crema, antracita y cobre.">
+<meta name="description" content="NEXU MOTORS: coches de ocasión premium revisados, con garantía y financiación a medida. Mira los vehículos que tenemos en stock o te buscamos el tuyo en España y Europa.">
 <link rel="icon" href="marca/icon-light.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 --disp:'Lexend Exa',Lexend,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:22px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;font-weight:300;overflow-x:clip}
 h1,h2,h3{font-family:var(--disp);font-weight:500;line-height:1.08;margin:0;letter-spacing:-.02em}
 h2{font-size:clamp(28px,3.6vw,46px)}
@@ -59,30 +59,50 @@ header nav a:hover{background:rgba(185,132,90,.18);opacity:1}
 @media(max-width:1000px){header nav{display:none;position:absolute;top:80px;left:0;right:0;flex-direction:column;background:var(--bg);color:var(--ink);padding:10px 16px 20px;box-shadow:0 20px 40px rgba(0,0,0,.2)}header nav.open{display:flex}header nav a{font-size:18px;padding:14px}#menu{display:grid;margin-left:auto}}
 
 /* hero */
-.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;color:#f6f2ed;background:#0d0c0b;overflow:hidden}
+.hero{position:relative;min-height:min(86svh,780px);display:flex;align-items:flex-end;color:#f6f2ed;background:#0d0c0b;overflow:hidden}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;animation:kb 14s ease-out both}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,8,.88) 0%,rgba(10,9,8,.55) 42%,rgba(10,9,8,.05) 75%),linear-gradient(0deg,rgba(10,9,8,.85) 0%,rgba(10,9,8,0) 40%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding:150px max(5vw,16px) clamp(36px,6vw,72px)}
+.hero .wrap{position:relative;z-index:1;width:100%;max-width:none;padding:120px max(5vw,16px,(100vw - 1280px)/2) clamp(28px,3vw,44px)}
 .hero h1{font-size:clamp(34px,4.6vw,64px);max-width:15ch;line-height:1.02}
 .hero p{font-size:clamp(17px,1.5vw,19px);color:#d8cfc6;max-width:44ch;margin:22px 0 34px}
-.finder{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px;padding:6px;border-radius:20px;background:rgba(246,242,237,.1);backdrop-filter:blur(16px);border:1px solid rgba(246,242,237,.18);max-width:760px}
-.finder select{appearance:none;background:rgba(10,9,8,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23d6a77d' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;border:0;border-radius:14px;min-height:56px;padding:0 40px 0 18px;color:#f6f2ed;font-size:16px;cursor:pointer}
-.finder select option{color:#191817}
-.finder .btn{min-height:56px;border-radius:14px}
 .hero .links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:15px;color:#cfc5bb}
 .hero .links a{text-decoration:none;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid rgba(214,167,125,.5);padding-bottom:2px}
 .hero .links a:hover{color:#fff;border-color:var(--cu2)}
-.hstats{display:flex;gap:clamp(20px,4vw,56px);margin-top:clamp(36px,6vw,64px);padding-top:24px;border-top:1px solid rgba(246,242,237,.16);font-size:14px;color:#b9afa5;flex-wrap:wrap}
+.hstats{display:flex;gap:clamp(20px,4vw,56px);margin-top:clamp(28px,4vw,44px);padding-top:22px;border-top:1px solid rgba(246,242,237,.16);font-size:14px;color:#b9afa5;flex-wrap:wrap}
 .hstats b{display:block;font:500 clamp(22px,2.4vw,30px)/1.1 var(--disp);color:#f6f2ed;margin-bottom:4px}
-@media(max-width:760px){.hstats{display:grid;grid-template-columns:1fr 1fr;gap:18px}.hero .wrap{padding-top:120px}.finder{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.finder .btn,.finder select:first-child{grid-column:1/-1}.hero>img{object-position:70% 50%}.hero::after{background:linear-gradient(0deg,rgba(10,9,8,.95) 0%,rgba(10,9,8,.6) 55%,rgba(10,9,8,.2) 100%)}}
+@media(max-width:760px){.hstats{display:grid;grid-template-columns:1fr 1fr;gap:18px}.hero .wrap{padding-top:120px}.hero>img{object-position:70% 50%}.hero::after{background:linear-gradient(0deg,rgba(10,9,8,.95) 0%,rgba(10,9,8,.6) 55%,rgba(10,9,8,.2) 100%)}}
 
 /* marcas */
 .brands{border-bottom:1px solid var(--line);padding:22px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
-.brands .wrap{display:flex;gap:10px;justify-content:space-between;min-width:max-content}
+.brands .wrap{display:flex;gap:10px;margin:0;min-width:max-content}
 .brands button{background:none;border:0;font:500 clamp(14px,1.4vw,18px) var(--disp);letter-spacing:.06em;color:var(--mute);cursor:pointer;padding:10px 14px;border-radius:12px;display:flex;gap:8px;align-items:baseline;white-space:nowrap}
 .brands button small{font:12px var(--mono);color:var(--cuink)}
 .brands button:hover{color:var(--ink);background:var(--bg2)}
+
+/* carrusel */
+#stock{--gut:max(5vw,16px,(100vw - 1280px)/2);padding:clamp(40px,5vw,72px) 0 clamp(36px,5vw,72px)}
+#stock .shead{padding-inline:var(--gut)}
+.cnav{display:flex;align-items:center;gap:10px}
+.cnav button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer;transition:background .25s,opacity .25s}
+.cnav button:hover:not(:disabled){background:var(--cu);color:#1a1108}
+.cnav button:disabled{opacity:.35;cursor:default}
+.cnav button:first-child svg{transform:rotate(180deg)}
+.cnav[hidden]{display:none}
+@media(max-width:600px){.cnav{display:none}}
+#car{display:flex;gap:clamp(14px,1.8vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding:28px var(--gut) 36px;scrollbar-width:none}
+#car::-webkit-scrollbar{display:none}
+#car>*{flex:0 0 min(82vw,390px);scroll-snap-align:start}
+#stock .more{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding-inline:var(--gut)}
+#stock .more p{margin:0;color:var(--mute);font-size:15px}
+#stock .sample{padding-inline:var(--gut);margin-top:18px}
+
+/* vista con todos los coches */
+#catalogo{padding-top:120px}
+body.cat main>:not(#catalogo),body:not(.cat) #catalogo{display:none}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--cuink);font-size:15px;font-weight:400;min-height:44px;margin-bottom:10px}
+.back svg{transform:rotate(180deg)}
+#catalogo .brands{padding:18px 0 14px;margin-top:14px}
 
 /* stock */
 .shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
@@ -258,12 +278,7 @@ h4{margin:0 0 12px;font-weight:500;font-size:16px}
   <div class="wrap">
     <h1 id="tit">El coche que quieres, sin sorpresas</h1>
     <p id="sub">Seleccionamos, revisamos y entregamos coches de ocasión premium con garantía y financiación a medida. En nuestro stock o donde esté, en España o en Europa.</p>
-    <div class="finder">
-      <select id="qMarca" aria-label="Marca"><option value="">Todas las marcas</option></select>
-      <select id="qPrecio" aria-label="Precio máximo"><option value="">Precio máximo</option><option value="20000">Hasta 20.000 €</option><option value="30000">Hasta 30.000 €</option><option value="45000">Hasta 45.000 €</option><option value="70000">Hasta 70.000 €</option></select>
-      <select id="qComb" aria-label="Combustible"><option value="">Combustible</option></select>
-      <button class="btn cu" id="qGo">Ver <span id="qN"></span> coches <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </div>
+    <a class="btn cu" href="#stock">Ver vehículos en stock <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <div class="links">
       <a href="#buscamos">¿No lo encuentras? Te lo buscamos</a>
       <a href="#vende">¿Vendes tu coche? Te lo compramos</a>
@@ -277,30 +292,17 @@ h4{margin:0 0 12px;font-weight:500;font-size:16px}
   </div>
 </section>
 
-<div class="brands" aria-label="Filtrar por marca"><div class="wrap" id="brands"></div></div>
-
-<section class="band" id="stock">
-  <div class="wrap">
-    <div class="shead">
-      <div>
-        <div class="kicker">En el garaje</div>
-        <h2>Coches en venta</h2>
-      </div>
-      <p class="lead" style="margin:0">Precio final, kilómetros certificados e historial revisado. Abre cualquier coche para ver su ficha y calcular tu cuota.</p>
+<section id="stock">
+  <div class="shead">
+    <div>
+      <div class="kicker">Disponibles ahora</div>
+      <h2>Vehículos en stock</h2>
     </div>
-    <div class="tools" role="search">
-      <label class="q">Buscar<input type="search" id="fQ" placeholder="Marca, modelo o versión"></label>
-      <label>Marca<select id="fMarca"><option value="">Todas</option></select></label>
-      <label>Combustible<select id="fComb"><option value="">Todos</option></select></label>
-      <label>Cambio<select id="fCambio"><option value="">Todos</option><option>Automático</option><option>Manual</option></select></label>
-      <label>Precio hasta <output id="oP"></output><input type="range" id="fPrecio" step="1000"></label>
-      <label>Km hasta <output id="oK"></output><input type="range" id="fKm" step="5000"></label>
-      <label>Ordenar<select id="fOrden"><option value="rec">Recién llegados</option><option value="pa">Precio más bajo</option><option value="pd">Precio más alto</option><option value="km">Menos kilómetros</option><option value="an">Más nuevos</option></select></label>
-    </div>
-    <div class="bar"><span id="count"></span><div class="chips" id="chips"></div></div>
-    <div id="grid"></div>
-    <p class="sample demo">Anuncios de prueba con fotos de Unsplash.</p>
+    <div class="cnav" id="cnav" hidden><button id="cPrev" aria-label="Coches anteriores"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button id="cNext" aria-label="Coches siguientes"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
+  <div id="car" role="region" aria-label="Vehículos en stock" tabindex="0"></div>
+  <div class="more"><a class="btn" href="#coches">Ver todos y buscar a fondo <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p>Filtra por marca, precio, kilómetros o combustible.</p></div>
+  <p class="sample demo">Anuncios de prueba con fotos de Unsplash.</p>
 </section>
 
 <section class="band feat" id="destacado">
@@ -392,6 +394,31 @@ h4{margin:0 0 12px;font-weight:500;font-size:16px}
     <p class="sample demo">Teléfono, email y horario de ejemplo.</p>
   </div>
 </section>
+
+<section class="band" id="catalogo">
+  <div class="wrap">
+    <a class="back" href="#stock"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Volver al inicio</a>
+    <div class="shead">
+      <div>
+                <h2>Todos los vehículos</h2>
+      </div>
+      <p class="lead" style="margin:0">Precio final, kilómetros certificados e historial revisado. Abre cualquier coche para ver su ficha y calcular tu cuota.</p>
+    </div>
+    <div class="brands" aria-label="Filtrar por marca"><div class="wrap" id="brands"></div></div>
+    <div class="tools" role="search">
+      <label class="q">Buscar<input type="search" id="fQ" placeholder="Marca, modelo o versión"></label>
+      <label>Marca<select id="fMarca"><option value="">Todas</option></select></label>
+      <label>Combustible<select id="fComb"><option value="">Todos</option></select></label>
+      <label>Cambio<select id="fCambio"><option value="">Todos</option><option>Automático</option><option>Manual</option></select></label>
+      <label>Precio hasta <output id="oP"></output><input type="range" id="fPrecio" step="1000"></label>
+      <label>Km hasta <output id="oK"></output><input type="range" id="fKm" step="5000"></label>
+      <label>Ordenar<select id="fOrden"><option value="rec">Recién llegados</option><option value="pa">Precio más bajo</option><option value="pd">Precio más alto</option><option value="km">Menos kilómetros</option><option value="an">Más nuevos</option></select></label>
+    </div>
+    <div class="bar"><span id="count"></span><div class="chips" id="chips"></div></div>
+    <div id="grid"></div>
+    <p class="sample demo">Anuncios de prueba con fotos de Unsplash.</p>
+  </div>
+</section>
 </main>
 
 <footer class="band">
@@ -422,9 +449,10 @@ const TICK='<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12
 const eco=e=>/^(CERO|ECO|C|B)$/.test(e)?`<span class="eco ${e}" title="Etiqueta DGT ${e}">${e}</span>`:'';
 const name=c=>`${c.marca} ${c.modelo}`;
 
-const hdr=$('hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>40||$('nav').classList.contains('open'));addEventListener('scroll',onS,{passive:true});onS();
+if(location.hash==='#coches')document.body.classList.add('cat');
+const hdr=$('hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>40||document.body.classList.contains('cat')||$('nav').classList.contains('open'));addEventListener('scroll',onS,{passive:true});onS();
 (async()=>{
-try{const [c,a]=await Promise.all([fetch('datos/coches.json').then(r=>r.json()),fetch('datos/ajustes.json').then(r=>r.json()).catch(()=>({}))]);AJ=a||{};CARS=c.map((x,i)=>({id:x.id,marca:x.marca,modelo:x.modelo,ver:x.version,anio:x.anio,km:x.km,cv:x.potencia,cambio:x.cambio,comb:x.combustible,precio:x.precio,tipo:x.carroceria,colorN:x.color,puertas:x.puertas,plazas:x.plazas,eti:x.etiqueta_dgt,res:x.estado==='Reservado',tag:x.aviso,dest:x.destacado,fotos:x.fotos||[],eq:x.equipamiento||[],desc:x.descripcion,llegada:i}))}catch(e){$('grid').innerHTML='<div class="empty">No se han podido cargar los coches. Recarga la página.</div>';return}
+try{const [c,a]=await Promise.all([fetch('datos/coches.json').then(r=>r.json()),fetch('datos/ajustes.json').then(r=>r.json()).catch(()=>({}))]);AJ=a||{};CARS=c.map((x,i)=>({id:x.id,marca:x.marca,modelo:x.modelo,ver:x.version,anio:x.anio,km:x.km,cv:x.potencia,cambio:x.cambio,comb:x.combustible,precio:x.precio,tipo:x.carroceria,colorN:x.color,puertas:x.puertas,plazas:x.plazas,eti:x.etiqueta_dgt,res:x.estado==='Reservado',tag:x.aviso,dest:x.destacado,fotos:x.fotos||[],eq:x.equipamiento||[],desc:x.descripcion,llegada:i}))}catch(e){$('grid').innerHTML=$('car').innerHTML='<div class="empty">No se han podido cargar los coches. Recarga la página.</div>';return}
 setup();
 })();
 function setup(){
@@ -443,8 +471,8 @@ $('cgrid').innerHTML=[tel&&box('t','Teléfono',tel,telH),box('w','WhatsApp','Esc
 const uniq=a=>[...new Set(a)].sort((x,y)=>x.localeCompare(y,'es'));
 const marcas=uniq(CARS.map(c=>c.marca)),combs=uniq(CARS.map(c=>c.comb));
 const fill=(id,a)=>$(id).insertAdjacentHTML('beforeend',a.map(v=>`<option>${esc(v)}</option>`).join(''));
-fill('fMarca',marcas);fill('qMarca',marcas);fill('fComb',combs);fill('qComb',combs);
-const maxP=Math.ceil(Math.max(...CARS.map(c=>c.precio))/10000)*10000,maxK=Math.ceil(Math.max(...CARS.map(c=>c.km))/10000)*10000;
+fill('fMarca',marcas);fill('fComb',combs);
+const maxP=Math.ceil(Math.max(20000,...CARS.map(c=>c.precio))/10000)*10000,maxK=Math.ceil(Math.max(20000,...CARS.map(c=>c.km))/10000)*10000;
 Object.assign($('fPrecio'),{min:10000,max:maxP,value:maxP});Object.assign($('fKm'),{min:10000,max:maxK,value:maxK});
 $('sN').textContent=CARS.filter(c=>!c.res).length;
 $('brands').innerHTML=marcas.map(m=>`<button data-m="${esc(m)}">${esc(m.toUpperCase())}<small>${CARS.filter(c=>c.marca===m).length}</small></button>`).join('');
@@ -459,10 +487,11 @@ function filtered(){
  const S={rec:(a,b)=>a.llegada-b.llegada,pa:(a,b)=>a.precio-b.precio,pd:(a,b)=>b.precio-a.precio,km:(a,b)=>a.km-b.km,an:(a,b)=>b.anio-a.anio};
  return CARS.filter(c=>(!q||`${c.marca} ${c.modelo} ${c.ver} ${c.comb} ${c.colorN}`.toLowerCase().includes(q))&&(!m||c.marca===m)&&(!cb||c.comb===cb)&&(!ca||c.cambio===ca)&&c.precio<=p&&c.km<=k&&(onlyFav?favs.includes(c.id):(!tipo||c.tipo===tipo))).sort(S[$('fOrden').value]);
 }
-function card(c){
+function card(c,una){
+ const fotos=una?c.fotos.slice(0,1):c.fotos;
  return `<article class="card" data-id="${c.id}" tabindex="0" aria-label="${esc(name(c)+' '+c.ver)}">
- <div class="ph"><div class="rail">${c.fotos.length?c.fotos.map((f,i)=>`<img src="${esc(f.p)}" alt="${esc(name(c))}${i?' foto '+(i+1):''}" loading="lazy">`).join(''):PH}</div>
- ${c.fotos.length>1?`<div class="dots">${c.fotos.map(()=>'<i></i>').join('')}</div>`:''}
+ <div class="ph"><div class="rail">${fotos.length?fotos.map((f,i)=>`<img src="${esc(f.p)}" alt="${esc(name(c))}${i?' foto '+(i+1):''}" loading="lazy">`).join(''):PH}</div>
+ ${fotos.length>1?`<div class="dots">${fotos.map(()=>'<i></i>').join('')}</div>`:''}
  ${c.res?'<span class="tag res">Reservado</span>':c.tag?`<span class="tag">${esc(c.tag)}</span>`:''}
  <button class="fav" data-f="${c.id}" aria-label="Guardar" aria-pressed="${favs.includes(c.id)}">${heart}</button></div>
  <div class="bd"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h3>${esc(name(c))}</h3><div class="ver">${esc(c.ver)}</div></div>${eco(c.eti)}</div>
@@ -476,21 +505,28 @@ function render(){
  $('count').textContent=`${r.length} de ${CARS.length} coches`;
  $('grid').innerHTML=r.length?r.map(card).join(''):`<div class="empty"><p>No hay coches con estos filtros, pero podemos buscártelo.</p><p><button class="btn line" id="reset">Quitar filtros</button> <a class="btn" href="#buscamos">Te lo buscamos</a></p></div>`;
 }
-function quickN(){const m=$('qMarca').value,p=+$('qPrecio').value||1e9,cb=$('qComb').value;$('qN').textContent=CARS.filter(c=>(!m||c.marca===m)&&(!cb||c.comb===cb)&&c.precio<=p).length}
-['qMarca','qPrecio','qComb'].forEach(i=>$(i).addEventListener('input',quickN));
 ['fQ','fMarca','fComb','fCambio','fPrecio','fKm','fOrden'].forEach(i=>$(i).addEventListener('input',render));
 function reset(){$('fQ').value='';['fMarca','fComb','fCambio'].forEach(i=>$(i).value='');$('fPrecio').value=maxP;$('fKm').value=maxK;tipo='';onlyFav=false}
-$('qGo').addEventListener('click',()=>{reset();$('fMarca').value=$('qMarca').value;$('fComb').value=$('qComb').value;const p=+$('qPrecio').value;if(p)$('fPrecio').value=Math.min(p,maxP);render();$('stock').scrollIntoView()});
-$('brands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;reset();$('fMarca').value=b.dataset.m;render();$('stock').scrollIntoView()});
+$('brands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;reset();$('fMarca').value=b.dataset.m;render()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.t==='fav')onlyFav=!onlyFav;else{onlyFav=false;tipo=b.dataset.t}render()});
-$('grid').addEventListener('click',e=>{
+for(const z of[$('grid'),$('car')]){
+z.addEventListener('click',e=>{
  if(e.target.closest('#reset')){reset();render();return}
- const f=e.target.closest('.fav');if(f){const id=f.dataset.f;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];try{localStorage.setItem('nexu-favs',JSON.stringify(favs))}catch(err){}render();return}
+ const f=e.target.closest('.fav');if(f){const id=f.dataset.f;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];try{localStorage.setItem('nexu-favs',JSON.stringify(favs))}catch(err){}render();$('car').querySelectorAll('.fav').forEach(b=>b.setAttribute('aria-pressed',favs.includes(b.dataset.f)));return}
  if(e.target.closest('a'))return;
  const c=e.target.closest('.card');if(c)location.hash=c.dataset.id;
 });
-$('grid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash=c.dataset.id}});
+z.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash=c.dataset.id}});
+}
 $('grid').addEventListener('scroll',e=>{const r=e.target;if(!r.classList||!r.classList.contains('rail'))return;const i=Math.round(r.scrollLeft/r.clientWidth);r.parentNode.querySelectorAll('.dots i').forEach((d,k)=>d.style.background=k===i?'#fff':'rgba(255,255,255,.5)')},true);
+
+// carrusel de la portada
+{const car=$('car'),pv=$('cPrev'),nx=$('cNext');
+car.innerHTML=CARS.length?CARS.map(c=>card(c,true)).join(''):'<div class="empty"><p>Estamos preparando nuevos vehículos. Mientras tanto, te buscamos el tuyo.</p><p><a class="btn" href="#buscamos">Te lo buscamos</a></p></div>';
+const st=()=>{const m=car.scrollWidth-car.clientWidth;$('cnav').hidden=m<8;pv.disabled=car.scrollLeft<8;nx.disabled=car.scrollLeft>m-8};
+const go=d=>{const w=car.firstElementChild.offsetWidth+parseFloat(getComputedStyle(car).columnGap);car.scrollBy({left:d*w*Math.max(1,Math.floor(car.clientWidth/w)-1),behavior:'smooth'})};
+pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));car.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);
+setup.st=st}
 
 {const c=CARS.find(x=>x.dest&&x.fotos.length);if(!c)$('destacado').remove();else $('feat').innerHTML=`<img src="${esc(c.fotos[0].g)}" alt="${esc(name(c))}" loading="lazy"><div class="tx"><div class="kicker" style="margin:0">Coche de la semana</div><h2>${esc(name(c))}</h2><div class="ver" style="margin:0">${esc(c.ver)} · ${esc(c.colorN)}</div>
 <div class="kv"><div><small>Año</small><b>${c.anio}</b></div><div><small>Km</small><b>${num(c.km)}</b></div><div><small>Potencia</small><b>${c.cv} CV</b></div></div>
@@ -522,8 +558,17 @@ function openCar(c){
  dlg.querySelector('.thumbs').addEventListener('click',e=>{const t=e.target.closest('img[data-i]');if(t)g.scrollTo({left:t.dataset.i*g.clientWidth,behavior:'smooth'})});
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
-function route(){const c=CARS.find(x=>x.id===location.hash.slice(1));if(c)openCar(c);else if(dlg.open)dlg.close()}
-const closeDlg=()=>{if(CARS.some(x=>x.id===location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search+'#stock');dlg.close()};
+const inCat=()=>document.body.classList.contains('cat');
+function view(cat){const ch=inCat()!==cat;document.body.classList.toggle('cat',cat);onS();setup.st();return ch}
+function route(e){
+ const h=location.hash.slice(1),c=CARS.find(x=>x.id===h);
+ if(c){openCar(c);return}
+ if(dlg.open)dlg.close();
+ if(h==='coches'){if(view(true))scrollTo({top:0,behavior:'instant'});return}
+ const ch=view(false),t=h&&h!=='top'&&$(h);
+ if(ch||!e){if(t)t.scrollIntoView({behavior:'instant'});else if(ch)scrollTo({top:0,behavior:'instant'})}
+}
+const closeDlg=()=>{if(CARS.some(x=>x.id===location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search+(inCat()?'#coches':'#stock'));dlg.close()};
 $('dlgX').addEventListener('click',closeDlg);
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
 dlg.addEventListener('cancel',e=>{e.preventDefault();closeDlg()});
@@ -539,7 +584,7 @@ wire('formVende','okVende',()=>`Hola, quiero tasar mi ${$('vModelo').value} de $
 $('menu').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o);onS()});
 $('nav').addEventListener('click',e=>{if(e.target.tagName==='A'){$('nav').classList.remove('open');onS()}});
 
-render();quickN();calc();route();
+render();calc();route();
 }
 }
 </script>
