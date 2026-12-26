@@ -191,6 +191,8 @@ form.box,.calc{background:var(--panel);border:1px solid var(--line);border-radiu
 .full{grid-column:1/-1}
 form.box label,.calc label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
 form.box input,form.box select,form.box textarea,.calc input,.calc select{min-height:50px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;font-size:16px;font-weight:300}
+.ok a{font-weight:400}
+@media(max-width:480px){form.box select{padding-inline:10px 2px;font-size:15px}}
 form.box textarea{min-height:100px;resize:vertical}
 .note{font-size:13px;color:var(--mute);margin:0}
 .ok{background:rgba(46,125,79,.12);color:light-dark(#1f5a38,#8fd3aa);border-radius:12px;padding:12px 14px;display:none;margin:0}
@@ -309,7 +311,29 @@ h4{margin:0 0 12px;font-weight:500;font-size:16px}
   <p class="sample demo">Anuncios de prueba con fotos de Unsplash.</p>
 </section>
 
-<section class="band feat" id="destacado">
+<section class="band feat" id="buscamos">
+  <div class="wrap split">
+    <div>
+      <div class="kicker">Te lo buscamos</div>
+      <h2>Rellena el formulario y te buscamos tu próximo coche</h2>
+      <p class="lead">Dinos qué tienes en mente y cuánto quieres gastar. Lo buscamos en España y Europa y te respondemos con opciones.</p>
+    </div>
+    <form class="box" id="formBusca">
+      <label>Marca<input id="bMarca" required placeholder="BMW"></label>
+      <label>Modelo<input id="bModelo" placeholder="Serie 3 Touring"></label>
+      <label>Combustible<select id="bComb"><option>Me da igual</option><option>Gasolina</option><option>Diésel</option><option>Híbrido</option><option>Híbrido enchufable</option><option>Eléctrico</option><option>GLP</option></select></label>
+      <label>Kilómetros aprox.<select id="bKm"><option>Me da igual</option><option>Hasta 30.000</option><option>Hasta 60.000</option><option>Hasta 100.000</option><option>Hasta 150.000</option><option>Más de 150.000</option></select></label>
+      <label class="full">Rango de precio<select id="bPres" required><option value="">Elige un rango</option><option>Hasta 10.000 €</option><option>10.000 – 15.000 €</option><option>15.000 – 20.000 €</option><option>20.000 – 30.000 €</option><option>30.000 – 45.000 €</option><option>45.000 – 70.000 €</option><option>Más de 70.000 €</option></select></label>
+      <label>Tu nombre<input id="bNom" required autocomplete="name"></label>
+      <label>Tu teléfono<input id="bTel" required type="tel" autocomplete="tel"></label>
+      <button class="btn full" type="submit">Enviar por correo <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="fine2 full">Se abrirá tu correo con el mensaje ya escrito. Usamos tus datos solo para responderte. <a href="legal.html#privacidad">Privacidad</a>.</p>
+      <div class="ok full" id="okBusca" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="destacado">
   <div class="wrap fgrid" id="feat"></div>
 </section>
 
@@ -327,28 +351,7 @@ h4{margin:0 0 12px;font-weight:500;font-size:16px}
   </div>
 </section>
 
-<section class="band" id="buscamos">
-  <div class="wrap split">
-    <figure class="photo" style="margin:0"><img id="buscaImg" src="img/demo/busca-g.webp" alt="Coche con los faros encendidos en un aparcamiento" loading="lazy"><figcaption><b>A la carta</b>Te traemos el coche exacto que buscas, revisado y matriculado.</figcaption></figure>
-    <div>
-      <div class="kicker">Te lo buscamos</div>
-      <h2>¿No está en el stock? Lo encontramos por ti</h2>
-      <p class="lead">Dinos qué coche quieres y tu presupuesto. Buscamos en España y Europa y te enviamos opciones con precio cerrado, sin compromiso.</p>
-      <form class="box" id="formBusca" style="margin-top:28px">
-        <label>Marca<input id="bMarca" required placeholder="BMW"></label>
-        <label>Modelo<input id="bModelo" placeholder="Serie 3 Touring"></label>
-        <label>Presupuesto<select id="bPres"><option>Hasta 20.000 €</option><option>20.000 – 35.000 €</option><option selected>35.000 – 50.000 €</option><option>Más de 50.000 €</option></select></label>
-        <label>Teléfono<input id="bTel" required type="tel" autocomplete="tel"></label>
-        <label class="full">Detalles (año, color, equipamiento…)<textarea id="bDet"></textarea></label>
-        <button class="btn full" type="submit">Enviar mi búsqueda <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <p class="fine2 full">Usamos tus datos solo para responderte. <a href="legal.html#privacidad">Privacidad</a>.</p>
-        <p class="ok full" id="okBusca"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<section class="band dark" id="financiacion">
+<section class="band" id="financiacion">
   <div class="wrap split">
     <div>
       <div class="kicker">Financiación</div>
@@ -463,7 +466,7 @@ document.querySelectorAll('a.tel').forEach(a=>{if(tel)a.href=telH;else a.remove(
 document.querySelectorAll('a.wa').forEach(a=>a.href='https://wa.me/'+WA);
 document.querySelectorAll('.gm').forEach(e=>e.textContent=GAR);
 if(AJ.titular)$('tit').textContent=AJ.titular;if(AJ.subtitulo)$('sub').textContent=AJ.subtitulo;
-if(AJ.foto_hero)$('heroImg').src=AJ.foto_hero.g;if(AJ.foto_busca)$('buscaImg').src=AJ.foto_busca.g;if(AJ.foto_interior)$('intImg').src=AJ.foto_interior.g;
+if(AJ.foto_hero)$('heroImg').src=AJ.foto_hero.g;if(AJ.foto_interior)$('intImg').src=AJ.foto_interior.g;
 if(!AJ.datos_de_ejemplo)document.querySelectorAll('.demo').forEach(e=>e.remove());
 $('fWa').href=wa('Hola, quiero hablar sobre la financiación de un coche.');if(AJ.email)$('fMail').href=`mailto:${AJ.email}?subject=${encodeURIComponent('Financiación')}`;else $('fMail').remove();if(tel)$('fTel').textContent=tel;
 const IC={t:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',w:'<path d="M4 20l1.4-4A8 8 0 1 1 8 19z"/>',e:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',h:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',d:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',i:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>'};
@@ -576,7 +579,13 @@ dlg.addEventListener('cancel',e=>{e.preventDefault();closeDlg()});
 addEventListener('hashchange',route);
 
 function wire(f,ok,build){$(f).addEventListener('submit',e=>{e.preventDefault();const u=wa(build());const o=$(ok);o.style.display='block';o.innerHTML=`Mensaje preparado. <a href="${u}" target="_blank" rel="noopener">Ábrelo en WhatsApp para enviarlo</a> ${tel?'o llámanos al '+esc(tel):''}.`})}
-wire('formBusca','okBusca',()=>`Hola, busco un ${$('bMarca').value} ${$('bModelo').value}, presupuesto ${$('bPres').value}. ${$('bDet').value} Mi teléfono: ${$('bTel').value}`);
+$('formBusca').addEventListener('submit',e=>{e.preventDefault();
+ const v=i=>$(i).value.trim(),coche=`${v('bMarca')} ${v('bModelo')}`.trim(),as=`Búsqueda de coche: ${coche}`,
+ tx=`Hola, quiero que me busquéis un coche.\n\nMarca: ${v('bMarca')}\nModelo: ${v('bModelo')||'Sin decidir'}\nCombustible: ${v('bComb')}\nKilómetros: ${v('bKm')}\nPrecio: ${v('bPres')}\n\nNombre: ${v('bNom')}\nTeléfono: ${v('bTel')}`,q=encodeURIComponent,o=$('okBusca'),
+ gm=`https://mail.google.com/mail/?view=cm&fs=1&to=${q(AJ.email)}&su=${q(as)}&body=${q(tx)}`;
+ o.style.display='block';
+ o.innerHTML=`Tu mensaje está preparado: <b>falta que pulses Enviar en tu correo</b>. ¿No se ha abierto? <a href="${esc(gm)}" target="_blank" rel="noopener">Ábrelo en Gmail</a> o <a href="${esc(wa(tx))}" target="_blank" rel="noopener">mándalo por WhatsApp</a>.`;
+ location.href=`mailto:${AJ.email}?subject=${q(as)}&body=${q(tx.replace(/\n/g,'\r\n'))}`});
 wire('formVende','okVende',()=>`Hola, quiero tasar mi ${$('vModelo').value} de ${$('vAnio').value} con ${$('vKm').value} km. Mi teléfono: ${$('vTel').value}`);
 
 $('menu').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o);onS()});

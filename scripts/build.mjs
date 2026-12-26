@@ -60,7 +60,7 @@ coches.sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
 await fs.writeFile(path.join(OUT, 'datos', 'coches.json'), JSON.stringify(coches));
 
 const ajustes = JSON.parse(await fs.readFile(path.join(ROOT, 'contenido', 'ajustes.json'), 'utf8'));
-for (const k of ['hero', 'busca', 'interior']) {
+for (const k of ['hero', 'interior']) {
   const r = await foto(`/imagenes/demo/${k}.jpg`);
   if (r) ajustes['foto_' + k] = r;
 }
