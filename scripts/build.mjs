@@ -8,7 +8,7 @@ import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, '_site');
-const COPY = ['index.html', 'marca', 'CNAME', '404.html'];
+const COPY = ['index.html', 'encargo.html', 'marca', 'CNAME', '404.html'];
 const SIZES = { g: 1600, p: 720 };
 
 const exists = p => fs.access(p).then(() => true, () => false);
