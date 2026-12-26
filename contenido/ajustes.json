@@ -1,13 +1,12 @@
 {
-  "telefono": "+34 600 000 000",
-  "whatsapp": "34600000000",
-  "email": "info@nexumotors.es",
+  "telefono": "+34 615 96 30 28",
+  "whatsapp": "34615963028",
+  "email": "nexumotors@gmail.com",
   "direccion": "",
-  "horario": "L–V 9:30–14:00 y 16:30–20:00\nSábados 10:00–14:00",
+  "horario": "",
   "instagram": "",
   "titular": "El coche que quieres, sin sorpresas",
-  "subtitulo": "Seleccionamos, revisamos y entregamos coches de ocasión premium con garantía y financiación a medida. En nuestro stock o donde esté, en España o en Europa.",
+  "subtitulo": "Seleccionamos, revisamos y entregamos coches de ocasión premium con garantía. En nuestro stock o donde esté, en España o en Europa.",
   "garantia_meses": 12,
-  "tin": 8.99,
-  "datos_de_ejemplo": true
+  "datos_de_ejemplo": false
 }

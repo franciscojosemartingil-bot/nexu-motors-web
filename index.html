@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXU MOTORS</title>
-<meta name="description" content="NEXU MOTORS: coches de ocasión premium revisados, con garantía y financiación a medida. Mira los vehículos que tenemos en stock o te buscamos el tuyo en España y Europa.">
+<meta name="description" content="NEXU MOTORS: coches de ocasión premium revisados, con garantía. Mira los vehículos que tenemos en stock o te buscamos el tuyo en España y Europa.">
 <link rel="icon" href="marca/icon-light.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,6 +100,11 @@ header nav a:hover{background:rgba(185,132,90,.18);opacity:1}
 /* vista con todos los coches */
 #catalogo{padding-top:120px}
 body.cat main>:not(#catalogo),body:not(.cat) #catalogo{display:none}
+.nocars #stock .more,.nocars .tools,.nocars .bar,.nocars #catalogo .brands,.nocars #catalogo .lead{display:none}
+.nocars #car>.empty{flex:1 1 100%}
+.nocars #grid{margin-top:30px}
+.nocars #stock .kicker{display:none}
+.empty .btn{margin:4px 2px}
 .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--cuink);font-size:15px;font-weight:400;min-height:44px;margin-bottom:10px}
 .back svg{transform:rotate(180deg)}
 #catalogo .brands{padding:18px 0 14px;margin-top:14px}
@@ -189,9 +194,7 @@ form.box input,form.box select,form.box textarea,.calc input,.calc select{min-he
 form.box textarea{min-height:100px;resize:vertical}
 .note{font-size:13px;color:var(--mute);margin:0}
 .ok{background:rgba(46,125,79,.12);color:light-dark(#1f5a38,#8fd3aa);border-radius:12px;padding:12px 14px;display:none;margin:0}
-.cuota{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;padding:18px 0 4px;border-top:1px solid var(--line)}
-.cuota b{font:500 clamp(34px,4vw,48px)/1 var(--disp);color:var(--cuink)}
-.cuota span{color:var(--mute);font-size:14px}
+.fin p{margin:0;color:var(--mute)}.fin h3{font-size:22px;line-height:1.25}
 .ticks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
 .ticks li{display:flex;gap:12px;align-items:flex-start}
 .ticks svg{width:22px;height:22px;flex:none;stroke:var(--cuink);margin-top:2px}
@@ -249,7 +252,6 @@ table.sp td:first-child{color:var(--mute)}
 .det h2{font-size:clamp(26px,2.8vw,36px)}
 .big{font:500 clamp(34px,3.6vw,46px)/1 var(--disp)}
 .det .calc{padding:18px;border-radius:18px;background:var(--bg)}
-.det .cuota b{font-size:32px}
 .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 h4{margin:0 0 12px;font-weight:500;font-size:16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -267,7 +269,7 @@ h4{margin:0 0 12px;font-weight:500;font-size:16px}
       <a href="#vende">Vende tu coche</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <a class="hbtn tel" href="tel:+34600000000" aria-label="Llamar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+    <a class="hbtn tel" href="tel:+34615963028" aria-label="Llamar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
     <button class="hbtn" id="menu" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
@@ -277,16 +279,15 @@ h4{margin:0 0 12px;font-weight:500;font-size:16px}
   <img id="heroImg" src="img/demo/hero-g.webp" alt="Deportivo negro con los faros encendidos en la oscuridad" fetchpriority="high">
   <div class="wrap">
     <h1 id="tit">El coche que quieres, sin sorpresas</h1>
-    <p id="sub">Seleccionamos, revisamos y entregamos coches de ocasión premium con garantía y financiación a medida. En nuestro stock o donde esté, en España o en Europa.</p>
+    <p id="sub">Seleccionamos, revisamos y entregamos coches de ocasión premium con garantía. En nuestro stock o donde esté, en España o en Europa.</p>
     <a class="btn cu" href="#stock">Ver vehículos en stock <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <div class="links">
       <a href="#buscamos">¿No lo encuentras? Te lo buscamos</a>
       <a href="#vende">¿Vendes tu coche? Te lo compramos</a>
     </div>
     <div class="hstats">
-      <div><b id="sN">0</b>coches en stock</div>
+      <div id="sBox"><b id="sN">0</b>coches en stock</div>
       <div><b><span class="gm">12</span> meses</b>de garantía incluida</div>
-      <div><b>24 h</b>respuesta de financiación</div>
       <div><b>Toda España</b>entrega a domicilio</div>
     </div>
   </div>
@@ -317,7 +318,7 @@ h4{margin:0 0 12px;font-weight:500;font-size:16px}
     <div class="steps">
       <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><h3>Eliges o te lo buscamos</h3><p>De nuestro stock o el que tú quieras, en España o importado de Europa.</p></div>
       <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><h3>Revisión a fondo</h3><p>Inspección mecánica, historial de mantenimiento y kilómetros verificados.</p></div>
-      <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h3>Financiación y papeles</h3><p>Estudiamos tu financiación y gestionamos transferencia, ITV y matrícula.</p></div>
+      <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h3>Financiación y papeles</h3><p>Hablamos contigo de la financiación y gestionamos transferencia, ITV y matrícula.</p></div>
       <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M3 16V8h11v8M14 11h4l3 3v2h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><h3>Entrega</h3><p>Recógelo en nuestras instalaciones o te lo llevamos a casa.</p></div>
     </div>
   </div>
@@ -347,22 +348,16 @@ h4{margin:0 0 12px;font-weight:500;font-size:16px}
   <div class="wrap split">
     <div>
       <div class="kicker">Financiación</div>
-      <h2>Tu cuota, a tu medida</h2>
-      <p class="lead">Trabajamos con varias entidades para conseguirte la mejor cuota. Nosotros preparamos el estudio y la documentación; tú solo firmas.</p>
-      <ul class="ticks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Hasta 120 meses, con o sin entrada.</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Respuesta en 24 horas.</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Tu coche actual puede ser la entrada.</li>
-      </ul>
+      <h2>Háblalo directamente con nosotros</h2>
+      <p class="lead">Cuéntanos qué coche te interesa y cómo te gustaría pagarlo. Te atendemos en persona y vemos contigo las opciones.</p>
       <figure class="photo" style="margin:36px 0 0;aspect-ratio:16/9"><img id="intImg" src="img/demo/interior-g.webp" alt="Interior de cuero marrón con volante deportivo" loading="lazy"></figure>
     </div>
-    <div class="calc" style="color:var(--ink)">
-      <label class="full">Precio del coche<input type="number" id="cPrecio" value="35000" min="1000" step="500" inputmode="numeric"></label>
-      <label>Entrada<input type="number" id="cEntrada" value="5000" min="0" step="500" inputmode="numeric"></label>
-      <label>Plazo (meses)<select id="cPlazo"><option>24</option><option>36</option><option>48</option><option>60</option><option selected>72</option><option>84</option><option>96</option><option>120</option></select></label>
-      <div class="cuota full"><div><span>Cuota estimada</span><br><b id="cOut">–</b></div><span id="cInfo"></span></div>
-      <p class="note full">Cálculo orientativo con un TIN de ejemplo del <span class="tin">8,99</span> %. La cuota final depende del estudio de la entidad.</p>
-      <a class="btn cu full" id="cWa" target="_blank" rel="noopener" href="#">Pedir estudio de financiación</a>
+    <div class="calc fin" style="color:var(--ink)">
+      <h3 class="full">¿Quieres financiar tu coche?</h3>
+      <p class="full">Escríbenos por WhatsApp o por correo, o llámanos, y lo vemos contigo.</p>
+      <a class="btn cu full" id="fWa" target="_blank" rel="noopener" href="#">Hablar por WhatsApp</a>
+      <a class="btn line full" id="fMail" href="#">Escribir un correo</a>
+      <a class="btn line full tel" href="tel:+34615963028">Llamar al <span id="fTel"></span></a>
     </div>
   </div>
 </section>
@@ -402,7 +397,7 @@ h4{margin:0 0 12px;font-weight:500;font-size:16px}
       <div>
                 <h2>Todos los vehículos</h2>
       </div>
-      <p class="lead" style="margin:0">Precio final, kilómetros certificados e historial revisado. Abre cualquier coche para ver su ficha y calcular tu cuota.</p>
+      <p class="lead" style="margin:0">Precio final, kilómetros certificados e historial revisado. Abre cualquier coche para ver su ficha completa.</p>
     </div>
     <div class="brands" aria-label="Filtrar por marca"><div class="wrap" id="brands"></div></div>
     <div class="tools" role="search">
@@ -428,13 +423,13 @@ h4{margin:0 0 12px;font-weight:500;font-size:16px}
   </div>
 </footer>
 
-<a class="waf wa" href="https://wa.me/34600000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.500-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.200 2.2 2.2 0 0 0 .2-1.2c-.1-.2-.3-.2-.5-.3z"/></svg></a>
+<a class="waf wa" href="https://wa.me/34615963028" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.500-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.200 2.2 2.2 0 0 0 .2-1.2c-.1-.2-.3-.2-.5-.3z"/></svg></a>
 
 <dialog id="dlg" aria-label="Ficha del coche"><button class="x" id="dlgX" aria-label="Cerrar">×</button><div id="dlgBody"></div></dialog>
 
 <script>
 {
-let WA='34600000000',TIN=8.99,GAR=12,AJ={};
+let WA='34615963028',GAR=12,AJ={};
 let CARS=[];
 const PH='<div style="display:grid;place-items:center;height:100%;flex:0 0 100%"><img src="marca/icon-light.png" alt="" style="width:30%;opacity:.35;object-fit:contain"></div>';
 
@@ -442,8 +437,8 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>Math.round(n).toLocaleString('es-ES')+' €';
 const num=n=>n.toLocaleString('es-ES');
-const cuota=(p,n)=>{const r=TIN/1200;return p<=0?0:p*r/(1-(1+r)**(-n))};
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const mail=t=>esc(`mailto:${AJ.email}?subject=${encodeURIComponent(t)}`);
 const ARR='<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>';
 const eco=e=>/^(CERO|ECO|C|B)$/.test(e)?`<span class="eco ${e}" title="Etiqueta DGT ${e}">${e}</span>`:'';
@@ -456,14 +451,15 @@ try{const [c,a]=await Promise.all([fetch('datos/coches.json').then(r=>r.json()),
 setup();
 })();
 function setup(){
-if(AJ.whatsapp)WA=String(AJ.whatsapp).replace(/\D/g,'');if(+AJ.tin)TIN=+AJ.tin;if(+AJ.garantia_meses)GAR=+AJ.garantia_meses;
+if(AJ.whatsapp)WA=String(AJ.whatsapp).replace(/\D/g,'');if(+AJ.garantia_meses)GAR=+AJ.garantia_meses;
 const tel=AJ.telefono||'',telH='tel:'+tel.replace(/[^\d+]/g,'');
 document.querySelectorAll('a.tel').forEach(a=>{if(tel)a.href=telH;else a.remove()});
 document.querySelectorAll('a.wa').forEach(a=>a.href='https://wa.me/'+WA);
-document.querySelectorAll('.gm').forEach(e=>e.textContent=GAR);document.querySelectorAll('.tin').forEach(e=>e.textContent=String(TIN).replace('.',','));
+document.querySelectorAll('.gm').forEach(e=>e.textContent=GAR);
 if(AJ.titular)$('tit').textContent=AJ.titular;if(AJ.subtitulo)$('sub').textContent=AJ.subtitulo;
 if(AJ.foto_hero)$('heroImg').src=AJ.foto_hero.g;if(AJ.foto_busca)$('buscaImg').src=AJ.foto_busca.g;if(AJ.foto_interior)$('intImg').src=AJ.foto_interior.g;
 if(!AJ.datos_de_ejemplo)document.querySelectorAll('.demo').forEach(e=>e.remove());
+$('fWa').href=wa('Hola, quiero hablar sobre la financiación de un coche.');if(AJ.email)$('fMail').href=`mailto:${AJ.email}?subject=${encodeURIComponent('Financiación')}`;else $('fMail').remove();if(tel)$('fTel').textContent=tel;
 const IC={t:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',w:'<path d="M4 20l1.4-4A8 8 0 1 1 8 19z"/>',e:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',h:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',d:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',i:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>'};
 const box=(k,lab,val,href)=>`${href?`<a href="${esc(href)}"${/^https/.test(href)?' target="_blank" rel="noopener"':''}>`:'<div>'}<svg viewBox="0 0 24 24" fill="none" stroke-width="1.4">${IC[k]}</svg><small>${lab}</small><b style="white-space:pre-line">${esc(val)}</b>${href?'</a>':'</div>'}`;
 $('cgrid').innerHTML=[tel&&box('t','Teléfono',tel,telH),box('w','WhatsApp','Escríbenos ahora','https://wa.me/'+WA),AJ.email&&box('e','Email',AJ.email,'mailto:'+AJ.email),AJ.direccion&&box('d','Dirección',AJ.direccion,'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(AJ.direccion)),AJ.horario&&box('h','Horario',AJ.horario),AJ.instagram&&/^https:/.test(AJ.instagram)&&box('i','Instagram','Síguenos',AJ.instagram)].filter(Boolean).join('');
@@ -474,7 +470,8 @@ const fill=(id,a)=>$(id).insertAdjacentHTML('beforeend',a.map(v=>`<option>${esc(
 fill('fMarca',marcas);fill('fComb',combs);
 const maxP=Math.ceil(Math.max(20000,...CARS.map(c=>c.precio))/10000)*10000,maxK=Math.ceil(Math.max(20000,...CARS.map(c=>c.km))/10000)*10000;
 Object.assign($('fPrecio'),{min:10000,max:maxP,value:maxP});Object.assign($('fKm'),{min:10000,max:maxK,value:maxK});
-$('sN').textContent=CARS.filter(c=>!c.res).length;
+{const n=CARS.filter(c=>!c.res).length;if(n)$('sN').textContent=n;else $('sBox').remove()}
+document.body.classList.toggle('nocars',!CARS.length);
 $('brands').innerHTML=marcas.map(m=>`<button data-m="${esc(m)}">${esc(m.toUpperCase())}<small>${CARS.filter(c=>c.marca===m).length}</small></button>`).join('');
 
 let favs=[];try{favs=JSON.parse(localStorage.getItem('nexu-favs')||'[]')}catch(e){}
@@ -482,6 +479,7 @@ let onlyFav=false,tipo='';
 const TIPOS=[['','Todos'],...uniq(CARS.map(c=>c.tipo).filter(Boolean)).map(t=>[t,t]),['fav','Guardados']];
 const heart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 
+const VACIO=`<div class="empty"><p>Estamos preparando nuestros próximos vehículos. Escríbenos y te contamos qué coches están al llegar.</p><p><a class="btn" target="_blank" rel="noopener" href="${wa('Hola, ¿qué coches vais a tener próximamente?')}">Preguntar por WhatsApp</a> <a class="btn line" href="#buscamos">Te lo buscamos</a></p></div>`;
 function filtered(){
  const q=$('fQ').value.trim().toLowerCase(),m=$('fMarca').value,cb=$('fComb').value,ca=$('fCambio').value,p=+$('fPrecio').value,k=+$('fKm').value;
  const S={rec:(a,b)=>a.llegada-b.llegada,pa:(a,b)=>a.precio-b.precio,pd:(a,b)=>b.precio-a.precio,km:(a,b)=>a.km-b.km,an:(a,b)=>b.anio-a.anio};
@@ -496,14 +494,14 @@ function card(c,una){
  <button class="fav" data-f="${c.id}" aria-label="Guardar" aria-pressed="${favs.includes(c.id)}">${heart}</button></div>
  <div class="bd"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h3>${esc(name(c))}</h3><div class="ver">${esc(c.ver)}</div></div>${eco(c.eti)}</div>
  <div class="spec">${[c.anio,num(c.km)+' km',c.cv?c.cv+' CV':'',c.cambio,c.comb].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join('')}</div>
- <div class="pr"><div><b>${eur(c.precio)}</b><small>o ${eur(cuota(c.precio,96))}/mes</small></div><span class="go">Ver coche <span>${ARR}</span></span></div></div></article>`;
+ <div class="pr"><div><b>${eur(c.precio)}</b></div><span class="go">Ver coche <span>${ARR}</span></span></div></div></article>`;
 }
 function render(){
  $('oP').textContent=eur(+$('fPrecio').value);$('oK').textContent=num(+$('fKm').value)+' km';
  const r=filtered();
  $('chips').innerHTML=TIPOS.map(([v,l])=>`<button class="chip" data-t="${v}" aria-pressed="${v==='fav'?onlyFav:(!onlyFav&&tipo===v)}">${l}${v==='fav'?` (${favs.length})`:''}</button>`).join('');
  $('count').textContent=`${r.length} de ${CARS.length} coches`;
- $('grid').innerHTML=r.length?r.map(card).join(''):`<div class="empty"><p>No hay coches con estos filtros, pero podemos buscártelo.</p><p><button class="btn line" id="reset">Quitar filtros</button> <a class="btn" href="#buscamos">Te lo buscamos</a></p></div>`;
+ $('grid').innerHTML=r.length?r.map(c=>card(c)).join(''):!CARS.length?VACIO:`<div class="empty"><p>No hay coches con estos filtros, pero podemos buscártelo.</p><p><button class="btn line" id="reset">Quitar filtros</button> <a class="btn" href="#buscamos">Te lo buscamos</a></p></div>`;
 }
 ['fQ','fMarca','fComb','fCambio','fPrecio','fKm','fOrden'].forEach(i=>$(i).addEventListener('input',render));
 function reset(){$('fQ').value='';['fMarca','fComb','fCambio'].forEach(i=>$(i).value='');$('fPrecio').value=maxP;$('fKm').value=maxK;tipo='';onlyFav=false}
@@ -522,7 +520,7 @@ $('grid').addEventListener('scroll',e=>{const r=e.target;if(!r.classList||!r.cla
 
 // carrusel de la portada
 {const car=$('car'),pv=$('cPrev'),nx=$('cNext');
-car.innerHTML=CARS.length?CARS.map(c=>card(c,true)).join(''):'<div class="empty"><p>Estamos preparando nuevos vehículos. Mientras tanto, te buscamos el tuyo.</p><p><a class="btn" href="#buscamos">Te lo buscamos</a></p></div>';
+car.innerHTML=CARS.length?CARS.map(c=>card(c,true)).join(''):VACIO;
 const st=()=>{const m=car.scrollWidth-car.clientWidth;$('cnav').hidden=m<8;pv.disabled=car.scrollLeft<8;nx.disabled=car.scrollLeft>m-8};
 const go=d=>{const w=car.firstElementChild.offsetWidth+parseFloat(getComputedStyle(car).columnGap);car.scrollBy({left:d*w*Math.max(1,Math.floor(car.clientWidth/w)-1),behavior:'smooth'})};
 pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));car.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);
@@ -530,7 +528,7 @@ setup.st=st}
 
 {const c=CARS.find(x=>x.dest&&x.fotos.length);if(!c)$('destacado').remove();else $('feat').innerHTML=`<img src="${esc(c.fotos[0].g)}" alt="${esc(name(c))}" loading="lazy"><div class="tx"><div class="kicker" style="margin:0">Coche de la semana</div><h2>${esc(name(c))}</h2><div class="ver" style="margin:0">${esc(c.ver)} · ${esc(c.colorN)}</div>
 <div class="kv"><div><small>Año</small><b>${c.anio}</b></div><div><small>Km</small><b>${num(c.km)}</b></div><div><small>Potencia</small><b>${c.cv} CV</b></div></div>
-<div style="display:flex;flex-wrap:wrap;align-items:end;gap:6px 14px"><span class="big">${eur(c.precio)}</span><span style="color:var(--cuink)">o ${eur(cuota(c.precio,96))}/mes</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:end;gap:6px 14px"><span class="big">${eur(c.precio)}</span></div>
 <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#${c.id}">Ver ficha ${ARR}</a><a class="btn line" target="_blank" rel="noopener" href="${wa('Hola, me interesa el '+name(c)+' '+c.ver+' de '+eur(c.precio)+'.')}">Me interesa</a></div></div>`}
 
 const dlg=$('dlg');
@@ -545,12 +543,9 @@ function openCar(c){
  <div style="display:flex;justify-content:space-between;gap:12px;align-items:start;padding-right:50px"><div><h2>${esc(name(c))}</h2><div class="ver">${esc(c.ver)}</div></div>${eco(c.eti)}</div>
  <div><span class="big">${eur(c.precio)}</span>${c.res?' <span class="tag res" style="position:static;vertical-align:middle;margin-left:8px">Reservado</span>':''}</div>
  <table class="sp"><tbody>${[['Año',c.anio],['Kilómetros',num(c.km)+' km'],['Potencia',c.cv&&c.cv+' CV'],['Cambio',c.cambio],['Combustible',c.comb],['Carrocería',c.tipo],['Color',c.colorN],['Puertas / plazas',c.puertas&&c.puertas+' / '+(c.plazas||'–')],['Etiqueta DGT',c.eti]].filter(r=>r[1]).map(([a,b])=>`<tr><td>${a}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
- <div class="calc"><label>Entrada<input type="number" id="dE" value="${Math.round(c.precio*.15/500)*500}" min="0" step="500" inputmode="numeric"></label><label>Plazo<select id="dP">${[36,48,60,72,84,96,120].map(m=>`<option ${m===96?'selected':''}>${m}</option>`).join('')}</select></label>
- <div class="cuota full"><div><span>Cuota estimada</span><br><b id="dOut"></b></div><span>TIN ${String(TIN).replace('.',',')} %</span></div></div>
+ <div class="calc fin"><h4 class="full" style="margin:0">Financiación</h4><p class="full">Háblalo directamente con nosotros, por WhatsApp o por correo.</p><a class="btn line" target="_blank" rel="noopener" href="${wa(`Hola, quiero hablar sobre la financiación del ${name(c)} ${c.ver} de ${eur(c.precio)}.`)}">WhatsApp</a>${AJ.email?`<a class="btn line" href="${mail(`Financiación del ${name(c)}`)}">Correo</a>`:''}</div>
  <div class="acts"><a class="btn cu" target="_blank" rel="noopener" href="${wa(`Hola, me interesa el ${name(c)} ${c.ver} (${c.anio}, ${num(c.km)} km) de ${eur(c.precio)}.`)}">Me interesa</a><a class="btn line" target="_blank" rel="noopener" href="${wa(`Hola, quiero reservar una visita para ver el ${name(c)} ${c.ver}.`)}">Reservar visita</a></div>
  </div></div>`;
- const upd=()=>{$('dOut').textContent=eur(cuota(c.precio-(+$('dE').value||0),+$('dP').value))+'/mes'};
- $('dE').addEventListener('input',upd);$('dP').addEventListener('input',upd);upd();
  const g=$('gal'),go=d=>g.scrollBy({left:d*g.clientWidth,behavior:'smooth'});
  $('gp')?.addEventListener('click',()=>go(-1));$('gn')?.addEventListener('click',()=>go(1));
  g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
@@ -574,9 +569,6 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
 dlg.addEventListener('cancel',e=>{e.preventDefault();closeDlg()});
 addEventListener('hashchange',route);
 
-function calc(){const pr=+$('cPrecio').value||0,en=+$('cEntrada').value||0,p=pr-en,n=+$('cPlazo').value;$('cOut').textContent=eur(cuota(p,n))+'/mes';$('cInfo').textContent=`${n} meses · financias ${eur(Math.max(p,0))}`;$('cWa').href=wa(`Hola, quiero un estudio de financiación: coche de ${eur(pr)}, entrada ${eur(en)}, ${n} meses.`)}
-['cPrecio','cEntrada','cPlazo'].forEach(i=>$(i).addEventListener('input',calc));
-
 function wire(f,ok,build){$(f).addEventListener('submit',e=>{e.preventDefault();const u=wa(build());const o=$(ok);o.style.display='block';o.innerHTML=`Mensaje preparado. <a href="${u}" target="_blank" rel="noopener">Ábrelo en WhatsApp para enviarlo</a> ${tel?'o llámanos al '+esc(tel):''}.`})}
 wire('formBusca','okBusca',()=>`Hola, busco un ${$('bMarca').value} ${$('bModelo').value}, presupuesto ${$('bPres').value}. ${$('bDet').value} Mi teléfono: ${$('bTel').value}`);
 wire('formVende','okVende',()=>`Hola, quiero tasar mi ${$('vModelo').value} de ${$('vAnio').value} con ${$('vKm').value} km. Mi teléfono: ${$('vTel').value}`);
@@ -584,7 +576,7 @@ wire('formVende','okVende',()=>`Hola, quiero tasar mi ${$('vModelo').value} de $
 $('menu').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o);onS()});
 $('nav').addEventListener('click',e=>{if(e.target.tagName==='A'){$('nav').classList.remove('open');onS()}});
 
-render();calc();route();
+render();route();
 }
 }
 </script>

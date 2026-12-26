@@ -13,7 +13,7 @@ Web expositor de coches con panel para el propietario.
 | `contenido/coches/` | Un archivo por anuncio (lo gestiona el panel) |
 | `contenido/ajustes.json` | Teléfono, WhatsApp, email, dirección, horario, textos de portada |
 | `imagenes/subidas/` | Fotos que subes desde el panel |
-| `imagenes/demo/` | Fotos de los anuncios de prueba |
+| `imagenes/demo/` | Fotos de la portada y las secciones |
 | `index.html` | Diseño de la web |
 | `marca/` | Logos |
 | `scripts/build.mjs` | Prepara la web: optimiza fotos y genera los datos |

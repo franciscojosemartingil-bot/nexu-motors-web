@@ -87,5 +87,4 @@ content:
       - { name: subtitulo, label: Texto de la portada, type: text }
       - { name: foto_portada, label: Foto de la portada (opcional), type: image, options: { path: imagenes/subidas } }
       - { name: garantia_meses, label: Meses de garantía, type: number }
-      - { name: tin, label: TIN de la calculadora (%), type: number }
       - { name: datos_de_ejemplo, label: Mostrar aviso de datos de ejemplo, type: boolean }
