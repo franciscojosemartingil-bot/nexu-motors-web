@@ -87,4 +87,8 @@ content:
       - { name: subtitulo, label: Texto de la portada, type: text }
       - { name: foto_portada, label: Foto de la portada (opcional), type: image, options: { path: imagenes/subidas } }
       - { name: garantia_meses, label: Meses de garantía, type: number }
+      - { name: titular_legal, label: Titular (empresa o autónomo), type: string, description: 'Sale en el aviso legal. Nombre completo de la empresa o persona.' }
+      - { name: nif, label: NIF, type: string }
+      - { name: domicilio_legal, label: Domicilio legal, type: text }
+      - { name: registro_mercantil, label: Registro Mercantil (solo sociedades), type: string }
       - { name: datos_de_ejemplo, label: Mostrar aviso de datos de ejemplo, type: boolean }
