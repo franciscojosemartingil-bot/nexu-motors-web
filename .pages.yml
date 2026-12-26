@@ -81,7 +81,7 @@ content:
       - { name: whatsapp, label: WhatsApp (solo números con prefijo, ej. 34600123456), type: string }
       - { name: email, label: Email, type: string }
       - { name: direccion, label: Dirección, type: text }
-      - { name: horario, label: Horario, type: text }
+      - { name: horario, label: Horario de atención telefónica, type: text }
       - { name: instagram, label: Enlace de Instagram, type: string }
       - { name: titular, label: Titular de la portada, type: string }
       - { name: subtitulo, label: Texto de la portada, type: text }
